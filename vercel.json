@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastify",
+  "regions": ["bom1"],
+  "daemons": {
+    "dispatch": {
+      "root": ".",
+      "entrypoint": "Dockerfile.worker",
+      "instances": { "bom1": 1 },
+      "resources": { "requests": { "memory": "1Gi" } }
+    }
+  }
+}
