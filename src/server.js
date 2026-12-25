@@ -1,4 +1,4 @@
-import 'fastify';
+import Fastify from 'fastify'; // -> import * as fastify from 'fastify';
 import { buildApp } from './build-app.js';
 import { loadConfig } from './config.js';
 
