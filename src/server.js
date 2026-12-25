@@ -17,11 +17,17 @@ const fastify = Fastify({
 });
 
 const app = await buildApp(config, fastify);
-await app.listen({ port: config.port, host: '0.0.0.0' });
 
-for (const signal of ['SIGINT', 'SIGTERM']) {
-  process.once(signal, async () => {
-    await app.close();
-    process.exit(0);
-  });
+// Vercel la mattum listen panna koodathu
+if (!process.env.VERCEL) {
+  await app.listen({ port: config.port, host: '0.0.0.0' });
+
+  for (const signal of ['SIGINT', 'SIGTERM']) {
+    process.once(signal, async () => {
+      await app.close();
+      process.exit(0);
+    });
+  }
 }
+
+export default app;

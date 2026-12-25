@@ -1,12 +1,4 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
   "regions": ["bom1"],
-  "daemons": {
-    "dispatch": {
-      "root": "worker/",
-      "entrypoint": "Dockerfile",
-      "instances": { "bom1": 1 },
-      "resources": { "requests": { "memory": "1Gi" } }
-    }
-  }
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index.js" }]
 }
