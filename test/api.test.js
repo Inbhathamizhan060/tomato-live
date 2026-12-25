@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 import { after, before, beforeEach, describe, test } from 'node:test';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { buildApp } from '../src/app.js';
+import { buildApp } from '../src/build-app.js';
 import { loadConfig } from '../src/config.js';
 import { sign } from '../src/modules/payments.js';
 
