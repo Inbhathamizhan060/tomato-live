@@ -16,10 +16,19 @@ import { createSupport } from './modules/support.js';
 import { createTracking } from './modules/tracking.js';
 import { apiRoutes } from './routes.js';
 
-export async function buildApp(config) {
-  const app = Fastify({ logger: config.logger ? { redact: ['req.headers.authorization'], serializers: {
-    req: (r) => ({ method: r.method, url: r.url.split('?')[0] }), // never log ?token=
-  } } : false, trustProxy: 1, forceCloseConnections: true });
+export async function buildApp(config, existingApp) {
+  const app = existingApp ?? Fastify({
+    logger: config.logger
+      ? {
+          redact: ['req.headers.authorization'],
+          serializers: {
+            req: (r) => ({ method: r.method, url: r.url.split('?')[0] }), // never log ?token=
+          },
+        }
+      : false,
+    trustProxy: 1,
+    forceCloseConnections: true,
+  });
 
   const db = createDb(config.databaseUrl);
   await db.migrate();

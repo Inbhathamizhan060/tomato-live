@@ -1,9 +1,22 @@
-import Fastify from 'fastify'; // -> import * as fastify from 'fastify';
+import Fastify from 'fastify';
 import { buildApp } from './build-app.js';
 import { loadConfig } from './config.js';
 
 const config = loadConfig();
-const app = await buildApp(config);
+const fastify = Fastify({
+  logger: config.logger
+    ? {
+        redact: ['req.headers.authorization'],
+        serializers: {
+          req: (r) => ({ method: r.method, url: r.url.split('?')[0] }),
+        },
+      }
+    : false,
+  trustProxy: 1,
+  forceCloseConnections: true,
+});
+
+const app = await buildApp(config, fastify);
 await app.listen({ port: config.port, host: '0.0.0.0' });
 
 for (const signal of ['SIGINT', 'SIGTERM']) {
